@@ -1,4 +1,10 @@
+import { useRef } from "react";
+import useReducedMotionPause from "../hooks/useReducedMotionPause";
+
 export default function HeroVideoSection() {
+  const videoRef = useRef(null);
+  useReducedMotionPause(videoRef);
+
   return (
     <section className="relative bg-[#F6F1E8] py-6 md:py-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-3 md:px-6">
@@ -7,13 +13,16 @@ export default function HeroVideoSection() {
           
           {/* Video */}
           <video
+            ref={videoRef}
             className="w-full h-auto"
-            src="/video.mp4"
+            src="/videos/workflow.mp4"
+            poster="/videos/workflow-poster.webp"
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
+            aria-label="Velcor.ai revenue platform connecting outreach, CRM and AI tools"
           />
 
         

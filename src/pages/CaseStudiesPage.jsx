@@ -4,6 +4,8 @@ import Footer from "../sections/Footer";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+// Shared with CaseStudyDetail; fast-refresh in dev is the only cost of exporting data here.
+// eslint-disable-next-line react-refresh/only-export-components
 export const cases = [
   {
     slug: "saas-platform-qualified-calls",

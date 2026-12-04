@@ -337,15 +337,16 @@ function ScrollColumn({ items, duration = 18, className = "" }) {
 /* ================================================================== */
 
 export default function ReviewPage() {
-  const allReviews = TESTIMONIALS;
-  const average = (
-    allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length
-  ).toFixed(1);
+
 
   /* ---------- form state ---------- */
 
   const formRef = useRef(null);
-  const mountTime = useRef(Date.now());
+  const mountTime = useRef(0);
+  useEffect(() => {
+    // start the "too fast to be human" timer once the form is on screen
+    mountTime.current = Date.now();
+  }, []);
 
   const [form, setForm] = useState({
     name: "",

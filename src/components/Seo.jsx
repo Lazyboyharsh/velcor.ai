@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
-export const SITE_URL = "https://velcor.ai";
-const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
+export const SITE_URL = "https://www.velcor.ai";
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 

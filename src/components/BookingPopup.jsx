@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const CALENDLY_URL = "https://calendly.com/velcor-ai-team/30min";
+const BOOKING_AUTO_OPEN_MS = 30000; // homepage only, once per session
 
 export default function BookingPopup() {
   const [open, setOpen] = useState(false);
@@ -16,14 +17,30 @@ export default function BookingPopup() {
 
     window.addEventListener("open-booking", show);
 
-    if (
-      location.pathname === "/" &&
-      !sessionStorage.getItem("velcor-booking-shown")
-    ) {
-      const timer = setTimeout(() => {
+    let alreadyShown = false;
+    try {
+      alreadyShown = !!sessionStorage.getItem("velcor-booking-shown");
+    } catch {
+      /* storage blocked */
+    }
+
+    if (location.pathname === "/" && !alreadyShown) {
+      let timer;
+      // Wait 30s, and never appear while the lead popup is on screen,
+      // so first-time visitors are not hit by two popups back to back.
+      const tryOpen = () => {
+        if (document.body.dataset.leadPopupOpen) {
+          timer = setTimeout(tryOpen, 5000);
+          return;
+        }
         setOpen(true);
-        sessionStorage.setItem("velcor-booking-shown", "1");
-      }, 8000);
+        try {
+          sessionStorage.setItem("velcor-booking-shown", "1");
+        } catch {
+          /* storage blocked */
+        }
+      };
+      timer = setTimeout(tryOpen, BOOKING_AUTO_OPEN_MS);
 
       return () => {
         clearTimeout(timer);

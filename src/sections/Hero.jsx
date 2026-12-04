@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Loader2 } from "lucide-react";
 
 // Prefer an env variable; the fallback keeps the current behaviour.
@@ -89,7 +89,11 @@ export default function Hero() {
   });
 
   const sectionRef = useRef(null);
-  const mountTime = useRef(Date.now());
+  const mountTime = useRef(0);
+  useEffect(() => {
+    // start the "too fast to be human" timer once the form is on screen
+    mountTime.current = Date.now();
+  }, []);
 
   const [quickForm, setQuickForm] = useState({
     name: "",
@@ -109,7 +113,7 @@ export default function Hero() {
     }, 1800);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [words.length]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -264,7 +268,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-[#f6f1e8] px-5 pb-32 pt-40 md:pt-48"
+      className="relative min-h-screen overflow-hidden bg-[#f6f1e8] px-5 pb-32 pt-[6.5rem] md:pt-32"
     >
       <style>
         {`
@@ -330,6 +334,65 @@ export default function Hero() {
             50% {
               opacity: 0.25;
               transform: scale(1.05);
+            }
+          }
+
+          /* the pill fades in, then keeps a soft dark-blue glow */
+          .fu-0 {
+            animation:
+              fadeUp 0.8s 0.05s ease both,
+              pilotGlow 3s 1s ease-in-out infinite;
+          }
+
+          @keyframes pilotGlow {
+            0%,
+            100% {
+              box-shadow:
+                0 4px 14px -4px rgba(30, 58, 138, 0.18),
+                0 0 0 0 rgba(30, 58, 138, 0);
+            }
+
+            50% {
+              box-shadow:
+                0 6px 20px -4px rgba(30, 58, 138, 0.28),
+                0 0 0 5px rgba(30, 58, 138, 0.08);
+            }
+          }
+
+          /* light sweep across the pill every few seconds */
+          .pilot-pill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+              105deg,
+              transparent 40%,
+              rgba(255, 255, 255, 0.55) 50%,
+              transparent 60%
+            );
+            transform: translateX(-120%);
+            animation: pilotShine 4s 1.4s ease-in-out infinite;
+          }
+
+          @keyframes pilotShine {
+            0% {
+              transform: translateX(-120%);
+            }
+
+            45%,
+            100% {
+              transform: translateX(120%);
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .fu-0 {
+              animation: fadeUp 0.8s 0.05s ease both;
+            }
+
+            .pilot-pill::after {
+              display: none;
             }
           }
 
@@ -417,6 +480,29 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
+        {/* Pilot announcement. The section's top padding was reduced by this
+            pill's height, so the headline sits where it did before. */}
+        {/* Size + margin add up to the same space as before (40+16 on phones,
+            48+16 on desktop), so the headline does not move. */}
+        <Link
+          to="/apply-pilot"
+          className="pilot-pill fu-0 group relative mx-auto mb-4 inline-flex h-10 items-center gap-3 overflow-hidden rounded-full border border-blue-900/15 bg-white/85 pl-4 pr-1.5 text-[13px] font-semibold text-black/80 backdrop-blur transition-colors duration-300 hover:border-blue-900/30 hover:bg-white md:h-12 md:gap-3.5 md:pl-5 md:pr-2 md:text-[15px]"
+        >
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-800 opacity-70 motion-reduce:hidden" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-900 ring-2 ring-blue-900/15" />
+          </span>
+          <span className="tracking-[-0.01em]">
+            <span className="hidden sm:inline">Now accepting </span>
+            <span className="sm:hidden">Now open: </span>
+            <span className="text-blue-900">pilot applications</span>
+          </span>
+          <span className="flex h-7 items-center gap-1 rounded-full bg-black px-3 text-xs font-semibold text-white transition-colors duration-300 group-hover:bg-blue-900 md:h-8 md:px-3.5 md:text-[13px]">
+            Apply
+            <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+
         <h1 className="fu-1 mx-auto max-w-3xl font-semibold tracking-[-0.045em] text-black">
           <span className="block text-[1.8rem] leading-[1.3] sm:text-4xl md:text-5xl lg:text-[3.5rem]">
             Go-to-market systems

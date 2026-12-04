@@ -57,6 +57,17 @@ export default function PilotCTA() {
               ))}
             </ul>
           </div>
+
+          <Link
+            to="/apply-pilot"
+            className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-black px-6 text-sm font-semibold text-white transition hover:bg-blue-500"
+          >
+            Apply for the pilot
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
         </div>
 
         {/* RIGHT: booking card */}

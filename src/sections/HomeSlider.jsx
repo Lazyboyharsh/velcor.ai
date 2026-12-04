@@ -1,13 +1,13 @@
 export default function HomeSlider() {
   const images = [
-    "/slider1.jpeg",
-    "/slider2.jpeg",
+    "/slider1.webp",
+    "/slider2.webp",
     // "/slider3.jpeg",
-    "/slider4.jpeg",
+    "/slider4.webp",
     // "/slider5.jpeg",
-    "/slider6.png",
-    "/slider7.png",
-    "/slider8.png",
+    "/slider6.webp",
+    "/slider7.webp",
+    "/slider8.webp",
   ];
 
   return (
@@ -32,12 +32,24 @@ export default function HomeSlider() {
       <div className="slider-container">
         <div className="slider-track">
           {[...images, ...images].map((image, index) => (
-            <div className="slider-card" key={`${image}-${index}`}>
+            <div
+              className="slider-card"
+              key={`${image}-${index}`}
+              // second copy only exists for the seamless loop; hide it from screen readers
+              aria-hidden={index >= images.length ? "true" : undefined}
+            >
               <img
                 src={image}
-                alt={`Slide ${index + 1}`}
+                alt={
+                  index >= images.length
+                    ? ""
+                    : `Velcor.ai revenue system example ${index + 1}`
+                }
                 className="slider-image"
                 loading="lazy"
+                decoding="async"
+                width="1400"
+                height="800"
                 draggable="false"
               />
             </div>
@@ -77,6 +89,12 @@ export default function HomeSlider() {
           transform: translateZ(0);
           -webkit-user-drag: none;
           user-select: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .slider-track {
+            animation-play-state: paused;
+          }
         }
 
         @keyframes scroll {

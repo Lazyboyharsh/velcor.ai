@@ -180,7 +180,7 @@ const LOGO_MAP = {
   notion:          Logo.Notion,
 };
 
-const BrandIcon = ({ id, name, className = "h-6 w-6" }) => {
+const BrandIcon = ({ id, className = "h-6 w-6" }) => {
   const Comp = LOGO_MAP[id];
   if (!Comp) return null;
   return <Comp className={className} />;

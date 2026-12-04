@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import useReducedMotionPause from "../hooks/useReducedMotionPause";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Bot,
@@ -25,7 +26,8 @@ const items = [
       "Advanced AI workflow systems that automate operations, lead management, and business execution.",
 
     video:
-      "https://www.pexels.com/download/video/36405803/",
+      "/videos/service-1.mp4",
+    poster: "/videos/service-1-poster.webp",
 
     card: {
       heading: "AI Workflow",
@@ -66,7 +68,8 @@ const items = [
       "Scalable outbound systems and AI-powered lead generation infrastructure for modern businesses.",
 
     video:
-      "https://www.pexels.com/download/video/14152861/",
+      "/videos/service-2.mp4",
+    poster: "/videos/service-2-poster.webp",
 
     card: {
       heading: "Lead Engine",
@@ -107,7 +110,8 @@ const items = [
       "Enterprise-grade data collection, organization, and AI-ready infrastructure systems.",
 
     video:
-      "https://www.pexels.com/download/video/6037155/",
+      "/videos/service-3.mp4",
+    poster: "/videos/service-3-poster.webp",
 
     card: {
       heading: "Data Infrastructure",
@@ -148,7 +152,8 @@ const items = [
       "Connected revenue infrastructure combining analytics, CRM, automation, and operational intelligence.",
 
     video:
-      "https://www.pexels.com/download/video/29167798/",
+      "/videos/service-4.mp4",
+    poster: "/videos/service-4-poster.webp",
 
     card: {
       heading: "Revenue Stack",
@@ -186,6 +191,8 @@ export default function ServicesSection() {
   const [activeTab, setActiveTab] = useState(0);
 
   const activeItem = items[activeTab];
+  const videoRef = useRef(null);
+  useReducedMotionPause(videoRef, activeItem.video);
 
   return (
     <section className="relative overflow-hidden bg-[#f6f1e8] py-20 md:py-24">
@@ -281,7 +288,11 @@ export default function ServicesSection() {
           <AnimatePresence mode="wait">
             <motion.video
               key={activeItem.video}
+              ref={videoRef}
               src={activeItem.video}
+              poster={activeItem.poster}
+              preload="metadata"
+              aria-hidden="true"
               autoPlay
               muted
               loop

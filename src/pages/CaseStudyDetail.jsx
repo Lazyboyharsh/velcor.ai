@@ -203,7 +203,7 @@ export default function CaseStudyDetail() {
           </p>
 
           <Link
-            to="/contact"
+            to="/apply-pilot"
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 hover:text-white"
           >
             Apply for pilot

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 export default function Results() {
@@ -30,13 +31,13 @@ export default function Results() {
               strategy calls.
             </p>
 
-            <a
-              href="#contact"
+            <Link
+              to="/apply-pilot"
               className="mt-10 inline-flex items-center gap-3 rounded-xl bg-white px-7 py-4 text-sm font-semibold text-black transition hover:bg-blue-400"
             >
               Build my pilot campaign
               <ArrowRight size={16} />
-            </a>
+            </Link>
           </div>
 
           <div className="relative border-t border-white/10 bg-white/[0.04] p-6 lg:border-l lg:border-t-0 md:p-10">

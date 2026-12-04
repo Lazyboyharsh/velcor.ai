@@ -66,56 +66,7 @@ const BrandIcon = ({ id, name, className = "h-7 w-7", white = false }) => {
   return null;
 };
 
-// ─── Process step icon map ────────────────────────────────────────────────────
-// Each step gets a real brand logo representing the domain
-const processIcons = [
-  { id: "salesforce", name: "Salesforce" },   // Infrastructure Audit → CRM
-  { id: "openai",     name: "OpenAI" },        // AI Workflow Architecture → AI
-  { id: "zapier",     name: "Zapier" },        // Deployment & Integration → Automation
-  { id: "googleanalytics", name: "GA4" },     // Optimization & Scale → Analytics
-];
-
-// Ecosystem section icons
-const ecosystemIcons = [
-  { id: "hubspot",        name: "HubSpot" },
-  { id: "openai",         name: "OpenAI" },
-  { id: "zapier",         name: "Zapier" },
-  { id: "anthropic",      name: "Anthropic" },
-  { id: "googleanalytics",name: "GA4" },
-];
-
 export default function Process() {
-  const process = [
-    {
-      step: "01",
-      title: "Infrastructure Audit",
-      desc: "We deeply analyze your GTM stack, workflows, CRM systems, outbound architecture, reporting setup, and operational bottlenecks.",
-    },
-    {
-      step: "02",
-      title: "AI Workflow Architecture",
-      desc: "We engineer scalable AI-powered systems that automate outreach, qualification, routing, enrichment, and revenue operations.",
-    },
-    {
-      step: "03",
-      title: "Deployment & Integration",
-      desc: "We connect APIs, CRMs, outbound engines, AI agents, automations, and tracking systems into one intelligent ecosystem.",
-    },
-    {
-      step: "04",
-      title: "Optimization & Scale",
-      desc: "Continuous testing, analytics, monitoring, and workflow optimization help scale pipeline generation predictably.",
-    },
-  ];
-
-  const ecosystem = [
-    { title: "CRM Infrastructure",        iconId: "hubspot",         iconName: "HubSpot" },
-    { title: "AI Prospecting",             iconId: "openai",          iconName: "OpenAI" },
-    { title: "Outbound Automation",        iconId: "zapier",          iconName: "Zapier" },
-    { title: "Conversation Intelligence",  iconId: "anthropic",       iconName: "Claude" },
-    { title: "Revenue Analytics",          iconId: "googleanalytics", iconName: "GA4" },
-  ];
-
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f1e8] text-black">
       <Seo

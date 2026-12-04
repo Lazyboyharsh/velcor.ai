@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 
@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Mail,
   Phone,
+  CalendarDays,
   MapPin,
   Loader2,
   CheckCircle2,
@@ -16,7 +17,10 @@ import {
 } from "lucide-react";
 
 const WEB3FORMS_ACCESS_KEY =
+  import.meta.env?.VITE_WEB3FORMS_KEY ||
   "c70b2c7c-243d-44d8-adc5-dcfcef157e6f";
+
+const MIN_FILL_TIME_MS = 3000;
 
 const INITIAL_FORM_DATA = {
   name: "",
@@ -29,6 +33,13 @@ const INITIAL_FORM_DATA = {
 export default function Contact() {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [loading, setLoading] = useState(false);
+
+  // Honeypot: real visitors never see or fill this field.
+  const [honeypot, setHoneypot] = useState("");
+  const mountTime = useRef(0);
+  useEffect(() => {
+    mountTime.current = Date.now();
+  }, []);
 
   const [status, setStatus] = useState({
     type: "",
@@ -55,6 +66,18 @@ export default function Contact() {
     e.preventDefault();
 
     if (loading) return;
+
+    // Bot checks: hidden field filled, or form sent faster than a human can type.
+    // Pretend success so bots learn nothing.
+    if (honeypot || Date.now() - mountTime.current < MIN_FILL_TIME_MS) {
+      setStatus({
+        type: "success",
+        message:
+          "Enquiry submitted successfully. Velcor.ai will contact you within 24 hours.",
+      });
+      setFormData(INITIAL_FORM_DATA);
+      return;
+    }
 
     setLoading(true);
 
@@ -88,6 +111,7 @@ export default function Contact() {
             service: formData.service,
             message: formData.message,
             source: "Velcor.ai Contact Page",
+            botcheck: "", // Web3Forms' own honeypot field
           }),
         }
       );
@@ -173,12 +197,31 @@ export default function Contact() {
                 </div>
               </a>
 
+              <a
+                href="tel:+19296747572"
+                className="flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-white">
+                  <Phone size={18} />
+                </div>
+
+                <div>
+                  <p className="text-xs uppercase tracking-wide text-black/45">
+                    Phone
+                  </p>
+
+                  <p className="font-medium">
+                    +1 929 674 7572
+                  </p>
+                </div>
+              </a>
+
               <Link
                 to="/schedule-meeting"
                 className="flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-white">
-                  <Phone size={18} />
+                  <CalendarDays size={18} />
                 </div>
 
                 <div>
@@ -214,8 +257,19 @@ export default function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="rounded-[2rem] border border-black/10 bg-white/65 p-6 shadow-2xl shadow-black/10 backdrop-blur md:p-8"
+            className="relative rounded-[2rem] border border-black/10 bg-white/65 p-6 shadow-2xl shadow-black/10 backdrop-blur md:p-8"
           >
+            {/* Honeypot field, hidden from people and screen readers */}
+            <input
+              type="text"
+              name="company_fax"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
             <div className="grid gap-4 md:grid-cols-2">
               <input
                 type="text"

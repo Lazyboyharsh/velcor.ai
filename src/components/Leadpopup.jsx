@@ -10,8 +10,9 @@ const WEB3FORMS_ACCESS_KEY =
   import.meta.env?.VITE_WEB3FORMS_KEY ||
   "c70b2c7c-243d-44d8-adc5-dcfcef157e6f";
 
-const HIDE_ON_PATHS = ["/schedule-meeting"]; // pages where the popup never opens
-const FALLBACK_DELAY_MS = 5000; // auto-open after 10s
+const HIDE_ON_PATHS = ["/schedule-meeting", "/apply-pilot"]; // pages where the popup never opens
+const FALLBACK_DELAY_MS = 10000; // auto-open after 10s, once per browser session
+const SESSION_KEY = "velcor-lead-popup-shown";
 const MIN_FILL_TIME_MS = 4000;
 const TOTAL_STEPS = 5;
 
@@ -93,7 +94,7 @@ const looksLikeSpamText = (text) =>
 
 /**
  * Props:
- *  - fallbackDelay (ms): opens this long after every page load / refresh (default 10s)
+ *  - fallbackDelay (ms): opens this long after landing, once per browser session (default 10s)
  *  - exitIntent (default false): also open when the cursor leaves through the top of the window
  *
  * You can also open it from anywhere, e.g. a button:
@@ -128,14 +129,25 @@ export default function LeadPopup({
   const [honeypot, setHoneypot] = useState("");
   const openedAt = useRef(0);
   const shownThisSession = useRef(false);
+  const lastFocused = useRef(null);
   const firstInputRef = useRef(null);
 
   /* ---------- opening logic ---------- */
 
   const openPopup = useCallback((force = false) => {
-    if (shownThisSession.current && !force) return;
+    if (!force) {
+      if (shownThisSession.current) return;
+      // only auto-open once per visit, not on every page refresh
+      try {
+        if (sessionStorage.getItem(SESSION_KEY)) return;
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {
+        /* storage blocked: fall back to once per page load */
+      }
+    }
     shownThisSession.current = true;
     openedAt.current = Date.now();
+    lastFocused.current = document.activeElement;
     setOpen(true);
     requestAnimationFrame(() =>
       requestAnimationFrame(() => setVisible(true))
@@ -171,8 +183,21 @@ export default function LeadPopup({
 
   const closePopup = useCallback(() => {
     setVisible(false);
-    setTimeout(() => setOpen(false), 250);
+    setTimeout(() => {
+      setOpen(false);
+      // return keyboard focus to where the visitor was before the popup
+      lastFocused.current?.focus?.();
+    }, 250);
   }, []);
+
+  // let BookingPopup know not to open on top of this one
+  useEffect(() => {
+    if (open) document.body.dataset.leadPopupOpen = "1";
+    else delete document.body.dataset.leadPopupOpen;
+    return () => {
+      delete document.body.dataset.leadPopupOpen;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return undefined;

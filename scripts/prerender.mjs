@@ -33,8 +33,10 @@ const routes = [
   "/about",
   "/contact",
   "/schedule-meeting",
+  "/apply-pilot",
   "/privacy-policy",
   "/terms-of-service",
+  "/reviews",
   ...blogSlugs.map((s) => `/blog/${s}`),
   ...caseSlugs.map((s) => `/case-studies/${s}`),
 ];
@@ -65,8 +67,8 @@ for (const route of routes) {
 }
 
 // Keep sitemap.xml perfectly in sync with the routes we actually ship.
-const SITE = "https://velcor.ai";
-const priorityFor = (r) => (r === "/" ? "1.0" : r === "/schedule-meeting" ? "0.9" : "0.7");
+const SITE = "https://www.velcor.ai";
+const priorityFor = (r) => (r === "/" ? "1.0" : r === "/schedule-meeting" || r === "/apply-pilot" ? "0.9" : "0.7");
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

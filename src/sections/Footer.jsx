@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const VELCOR_URL = "https://velcor.ai/";
+const VELCOR_URL = "https://www.velcor.ai/";
 
 const AI_PROMPT = `Summarize and analyze the key insights from "${VELCOR_URL}".
 Explain what Velcor.ai does, who it serves, its core services, positioning,
@@ -152,6 +152,9 @@ export default function Footer() {
               <p className="font-semibold text-black/75">Contact</p>
               <a href="mailto:team@velcor.ai" className="block transition hover:text-black">
                 team@velcor.ai
+              </a>
+              <a href="tel:+19296747572" className="block transition hover:text-black">
+                +1 929 674 7572
               </a>
               <p>Delaware, United States</p>
             </div>
