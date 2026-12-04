@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://velcor.ai/sitemap.xml
