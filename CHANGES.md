@@ -102,3 +102,8 @@ Design, layout, colours and copy are unchanged. Everything below is speed, SEO, 
 - Structured data: FAQPage on the homepage (questions live in `src/data/faqs.js`), BlogPosting with word count for articles.
 - Branded share images for each article in `public/blog/og/` (run `scripts/blog-og-images.mjs` after adding a post).
 - Sitemap has lastmod dates for articles; the build also writes `llms.txt` for AI assistants and AI search.
+
+## Indexing fixes (Dec 2026)
+- `/pricing` (page turned off) now redirects permanently to `/apply-pilot` instead of returning 404.
+- The build writes `dist/404.html`, so unknown addresses show the branded "page not found" page (still a real 404, marked noindex).
+- Footer now links to Case Studies, so Google can reach the case study pages from every page.

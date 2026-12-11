@@ -11,7 +11,6 @@ const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
 const CaseStudyDetail = lazy(() => import("./pages/CaseStudyDetail"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
-// const Pricing = lazy(() => import("./pages/Pricing"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Process = lazy(() => import("./pages/Process"));
@@ -34,7 +33,6 @@ export default function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          {/* <Route path="/pricing" element={<Pricing />} /> */}
           <Route path="/process" element={<Process />} />
           <Route path="/infrastructure" element={<Infrastructure />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />

@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/pricing", "destination": "/apply-pilot", "permanent": true },
     { "source": "/blog/ai-search-fund-sourcing", "destination": "/blog/ai-lower-middle-market-ma", "permanent": true },
     { "source": "/blog/independent-sponsor-dealflow", "destination": "/blog/proprietary-deal-flow-vs-brokers", "permanent": true },
     { "source": "/blog/compounding-acquisition-engine", "destination": "/blog/proprietary-deal-flow-vs-brokers", "permanent": true },

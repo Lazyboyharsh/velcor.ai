@@ -98,6 +98,7 @@ export default function Footer() {
               <li><Link to="/services" className="fx-underline hover:text-black">Services</Link></li>
               <li><Link to="/process" className="fx-underline hover:text-black">Process</Link></li>
               <li><Link to="/infrastructure" className="fx-underline hover:text-black">Infrastructure</Link></li>
+              <li><Link to="/case-studies" className="fx-underline hover:text-black">Case Studies</Link></li>
               <li><Link to="/blog" className="fx-underline hover:text-black">Blog</Link></li>
                <li><Link to="/reviews" className="fx-underline hover:text-black">Reviews</Link></li>
             </ul>

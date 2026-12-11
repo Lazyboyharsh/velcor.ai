@@ -66,6 +66,18 @@ for (const route of routes) {
   }
 }
 
+// Branded 404 page. Vercel serves dist/404.html (with a real 404 status) for any
+// address that doesn't exist, instead of its plain "NOT_FOUND" text.
+{
+  const { html, head } = await render("/404");
+  const page = template
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
+    .replace("<!--app-head-->", head || "")
+    .replace("<!--app-html-->", html || "");
+  fs.writeFileSync(path.join(distDir, "404.html"), page);
+  console.log("  wrote 404.html");
+}
+
 // Keep sitemap.xml perfectly in sync with the routes we actually ship.
 const SITE = "https://www.velcor.ai";
 const { blogPosts } = await import(url.pathToFileURL(path.join(root, "src/data/blogData.js")).href);
