@@ -55,7 +55,7 @@ export default function TrustedBy() {
             {[...items, ...items, ...items].map((item, index) => (
               <div
                 key={index}
-                className="group flex min-w-[280px] items-center gap-3 rounded-2xl border border-black/10 bg-white/60 px-5 py-4 shadow-lg shadow-black/5 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
+                className="fx-card group flex min-w-[280px] items-center gap-3 rounded-2xl border border-black/10 bg-white/60 px-5 py-4 shadow-lg shadow-black/5 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-black text-blue-400">
                   <item.icon size={20} />

@@ -11,6 +11,7 @@ import {
 import Seo from "../components/Seo";
 import Navbar from "../components/Navbar";
 import Footer from "../sections/Footer";
+import { bookingEmbedUrl } from "../config/booking";
 
 /* ================================================================== */
 /* Config                                                              */
@@ -21,7 +22,6 @@ const WEB3FORMS_ACCESS_KEY =
   import.meta.env?.VITE_WEB3FORMS_KEY ||
   "c70b2c7c-243d-44d8-adc5-dcfcef157e6f";
 
-const CALENDLY_URL = "https://calendly.com/velcor-ai-team/30min";
 const LINKEDIN_URL = "https://www.linkedin.com/company/velcor";
 const CONTACT_EMAIL = "team@velcor.ai";
 const MIN_FILL_TIME_MS = 8000;
@@ -372,10 +372,10 @@ export default function ApplyPilot() {
     setError("");
   };
 
-  const calendlyUrl =
-    `${CALENDLY_URL}?hide_gdpr_banner=1&background_color=ffffff&text_color=111111&primary_color=3b82f6` +
-    `&name=${encodeURIComponent(`${answers.firstName.trim()} ${answers.lastName.trim()}`.trim())}` +
-    `&email=${encodeURIComponent(answers.email.trim())}`;
+  const calendarUrl = bookingEmbedUrl({
+    name: `${answers.firstName.trim()} ${answers.lastName.trim()}`,
+    email: answers.email,
+  });
 
   const current = STEPS[step];
 
@@ -739,7 +739,7 @@ export default function ApplyPilot() {
                   <div className="mt-7 overflow-hidden rounded-2xl border border-black/10 bg-white">
                     <iframe
                       title="Book your Velcor.ai pilot strategy call"
-                      src={calendlyUrl}
+                      src={calendarUrl}
                       className="h-[700px] w-full border-0"
                     />
                   </div>

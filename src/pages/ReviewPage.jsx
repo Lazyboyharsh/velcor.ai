@@ -266,7 +266,7 @@ function PersonAvatar({ name, image }) {
 /* One testimonial card */
 function TestimonialCard({ item }) {
   return (
-    <figure className="group relative overflow-hidden rounded-[2rem] border border-black/10 bg-white/80 p-7 shadow-xl shadow-black/5 backdrop-blur transition-shadow duration-500 hover:border-blue-300/60 hover:shadow-2xl hover:shadow-blue-500/10">
+    <figure className="fx-card group relative overflow-hidden rounded-[2rem] border border-black/10 bg-white/80 p-7 shadow-xl shadow-black/5 backdrop-blur transition-shadow duration-500 hover:border-blue-300/60 hover:shadow-2xl hover:shadow-blue-500/10">
       <div className="absolute inset-0 rounded-[2rem] bg-blue-400/0 blur-2xl transition duration-500 group-hover:bg-blue-400/10" />
 
       {/* shine sweep on hover */}
@@ -479,7 +479,7 @@ export default function ReviewPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f1e8] text-black">
       <Seo
-        title="Client Reviews"
+        title="Client Reviews & Testimonials"
         description="See what clients say about working with Velcor.ai, and share your own experience with our AI-powered outbound, RevOps and content systems."
         path="/reviews"
         breadcrumbs={[{ name: "Reviews", path: "/reviews" }]}
@@ -637,7 +637,7 @@ export default function ReviewPage() {
                 transition={{ delay: i * 0.08 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-[2rem] border border-black/10 bg-white/75 p-7 shadow-xl shadow-black/5 backdrop-blur"
+                className="fx-card fx-motion group relative overflow-hidden rounded-[2rem] border border-black/10 bg-white/75 p-7 shadow-xl shadow-black/5 backdrop-blur"
               >
                 <div className="absolute right-[-50px] top-[-50px] h-36 w-36 rounded-full bg-blue-400/20 opacity-60 blur-3xl transition duration-500 group-hover:opacity-100" />
                 <div className="relative z-10">

@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import useSectionReveal from "../hooks/useSectionReveal";
 import Navbar from "../components/Navbar";
 import Seo, { SITE_URL } from "../components/Seo";
 import Hero from "../sections/Hero";
@@ -11,17 +13,30 @@ import Testimonials from "../sections/Testimonials";
 import FAQ from "../sections/FAQ";
 import PilotCTA from "../sections/PilotCTA";
 import Footer from "../sections/Footer";
+import { faqs } from "../data/faqs";
 import AnimatedWorkflow from "../sections/AnimatedWorkflow";
 import HomeSlider from "../sections/HomeSlider";
 
 export default function Home() {
+  const mainRef = useRef(null);
+  useSectionReveal(mainRef);
+
   return (
-    <main className="min-h-screen bg-[#f6f1e8] text-black">
+    <main ref={mainRef} className="min-h-screen bg-[#f6f1e8] text-black">
       <Seo
         title="Velcor.ai | AI Revenue Infrastructure for Modern B2B Growth"
-        description="Velcor.ai builds AI-powered outbound systems, RevOps automation, CRM workflows, and revenue infrastructure for B2B SaaS, M&A and private equity, AI and deep-tech, and financial-services teams, generating predictable pipeline and sustainable growth worldwide."
+        description="Velcor.ai builds AI outbound systems, CRM automation and RevOps workflows that create predictable pipeline for B2B SaaS, AI, M&A and financial services teams."
         path="/"
         jsonLd={[
+          {
+            "@type": "FAQPage",
+            "@id": `${SITE_URL}/#faq`,
+            mainEntity: faqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
           {
             "@type": "Service",
             "@id": `${SITE_URL}/#service-outbound`,

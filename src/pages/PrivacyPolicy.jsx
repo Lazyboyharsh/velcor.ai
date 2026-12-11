@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
     <div className="min-h-screen bg-[#f6f1e8]">
       <Seo
         title="Privacy Policy"
-        description="How Velcor.ai collects, uses and protects your information."
+        description="How Velcor.ai collects, uses, stores and protects your personal information when you use our website, forms and AI revenue infrastructure services."
         path="/privacy-policy"
         breadcrumbs={[{ name: "Privacy Policy", path: "/privacy-policy" }]}
       />

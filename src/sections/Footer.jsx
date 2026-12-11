@@ -94,12 +94,12 @@ export default function Footer() {
           <div>
             <p className="mb-6 text-sm font-semibold text-black">Company</p>
             <ul className="space-y-4 text-[15px] text-black/55">
-              <li><Link to="/about" className="transition hover:text-black">About</Link></li>
-              <li><Link to="/services" className="transition hover:text-black">Services</Link></li>
-              <li><Link to="/process" className="transition hover:text-black">Process</Link></li>
-              <li><Link to="/infrastructure" className="transition hover:text-black">Infrastructure</Link></li>
-              <li><Link to="/blog" className="transition hover:text-black">Blog</Link></li>
-               <li><Link to="/reviews" className="transition hover:text-black">Reviews</Link></li>
+              <li><Link to="/about" className="fx-underline hover:text-black">About</Link></li>
+              <li><Link to="/services" className="fx-underline hover:text-black">Services</Link></li>
+              <li><Link to="/process" className="fx-underline hover:text-black">Process</Link></li>
+              <li><Link to="/infrastructure" className="fx-underline hover:text-black">Infrastructure</Link></li>
+              <li><Link to="/blog" className="fx-underline hover:text-black">Blog</Link></li>
+               <li><Link to="/reviews" className="fx-underline hover:text-black">Reviews</Link></li>
             </ul>
           </div>
 
@@ -150,10 +150,10 @@ export default function Footer() {
 
             <div className="mt-7 space-y-2 text-[14px] text-black/55">
               <p className="font-semibold text-black/75">Contact</p>
-              <a href="mailto:team@velcor.ai" className="block transition hover:text-black">
+              <a href="mailto:team@velcor.ai" className="fx-underline block w-fit hover:text-black">
                 team@velcor.ai
               </a>
-              <a href="tel:+19296747572" className="block transition hover:text-black">
+              <a href="tel:+19296747572" className="fx-underline block w-fit hover:text-black">
                 +1 929 674 7572
               </a>
               <p>Delaware, United States</p>
@@ -188,18 +188,18 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-black/50">
-              <Link to="/privacy-policy" className="transition hover:text-black">Privacy Policy</Link>
-              <Link to="/terms-of-service" className="transition hover:text-black">Terms of Service</Link>
-              <Link to="/contact" className="transition hover:text-black">Contact</Link>
+              <Link to="/privacy-policy" className="fx-underline hover:text-black">Privacy Policy</Link>
+              <Link to="/terms-of-service" className="fx-underline hover:text-black">Terms of Service</Link>
+              <Link to="/contact" className="fx-underline hover:text-black">Contact</Link>
             </div>
           </div>
         </div>
       </div>
 
       <div className="pointer-events-none absolute bottom-[-35px] left-1/2 -translate-x-1/2 select-none">
-        <h1 className="whitespace-nowrap text-[80px] font-semibold uppercase tracking-[-0.09em] text-black/[0.025] md:text-[140px] lg:text-[180px]">
+        <div aria-hidden="true" className="whitespace-nowrap text-[80px] font-semibold uppercase tracking-[-0.09em] text-black/[0.025] md:text-[140px] lg:text-[180px]">
           Velcor.ai
-        </h1>
+        </div>
       </div>
     </footer>
   );

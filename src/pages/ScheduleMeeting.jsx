@@ -3,8 +3,8 @@ import Seo from "../components/Seo";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../sections/Footer";
+import { bookingEmbedUrl } from "../config/booking";
 
-const CALENDLY_URL = "https://calendly.com/velcor-ai-team/30min";
 
 export default function ScheduleMeeting() {
   return (
@@ -32,7 +32,7 @@ export default function ScheduleMeeting() {
               </div> */}
             </div>
             <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-white p-2 shadow-2xl shadow-black/10 sm:p-4">
-              <iframe title="Schedule a meeting with Velcor.ai" src={`${CALENDLY_URL}?hide_gdpr_banner=1&background_color=ffffff&text_color=111111&primary_color=3b82f6`} className="h-[760px] w-full rounded-2xl border-0" loading="eager" />
+              <iframe title="Schedule a meeting with Velcor.ai" src={bookingEmbedUrl()} className="h-[760px] w-full rounded-2xl border-0" loading="eager" />
             </div>
           </div>
         </div>

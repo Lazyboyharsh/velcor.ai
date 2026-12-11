@@ -68,6 +68,21 @@ for (const route of routes) {
 
 // Keep sitemap.xml perfectly in sync with the routes we actually ship.
 const SITE = "https://www.velcor.ai";
+const { blogPosts } = await import(url.pathToFileURL(path.join(root, "src/data/blogData.js")).href);
+const { faqs } = await import(url.pathToFileURL(path.join(root, "src/data/faqs.js")).href);
+
+// "December 2026" -> "2026-12-01", used as the blog post's lastmod date.
+const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+const isoMonth = (date = "") => {
+  const [month, year] = date.toLowerCase().split(/\s+/);
+  const m = MONTHS.indexOf(month);
+  return m >= 0 && /^\d{4}$/.test(year) ? `${year}-${String(m + 1).padStart(2, "0")}-01` : "";
+};
+const lastmodFor = (r) => {
+  const post = blogPosts.find((p) => r === `/blog/${p.slug}`);
+  const iso = post && isoMonth(post.date);
+  return iso ? `<lastmod>${iso}</lastmod>` : "";
+};
 const priorityFor = (r) => (r === "/" ? "1.0" : r === "/schedule-meeting" || r === "/apply-pilot" ? "0.9" : "0.7");
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -75,7 +90,7 @@ const sitemap =
   routes
     .map(
       (r) =>
-        `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc><priority>${priorityFor(
+        `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc>${lastmodFor(r)}<priority>${priorityFor(
           r
         )}</priority></url>`
     )
@@ -83,5 +98,34 @@ const sitemap =
   `\n</urlset>\n`;
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemap);
 console.log(`  wrote sitemap.xml (${routes.length} urls)`);
+
+// llms.txt: a plain-text guide to the site for AI assistants and AI search.
+const llms = `# Velcor.ai
+
+> Velcor.ai builds AI-powered outbound systems, CRM automation, RevOps workflows and revenue infrastructure for B2B companies, including B2B SaaS, AI and deep tech, M&A and private equity, and financial services.
+
+Contact: team@velcor.ai, +1 929 674 7572. Based in Delaware, United States; works with clients worldwide.
+
+## Main pages
+
+- [Home](${SITE}/): what Velcor.ai does and who it is for
+- [Services](${SITE}/services): outbound systems, AI RevOps, CRM workflows and content engines
+- [Process](${SITE}/process): how systems are designed, built and optimized
+- [Infrastructure](${SITE}/infrastructure): the tools and data stack behind the systems
+- [Case studies](${SITE}/case-studies): examples of systems built for clients
+- [Apply for a pilot](${SITE}/apply-pilot): a focused outbound pilot campaign, with an eligibility check
+- [Book a strategy call](${SITE}/schedule-meeting): 30-minute call with the team
+- [About](${SITE}/about) and [Contact](${SITE}/contact)
+
+## Blog
+
+${blogPosts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.excerpt}`).join("\n")}
+
+## Frequently asked questions
+
+${faqs.map((f) => `- ${f.q} ${f.a}`).join("\n")}
+`;
+fs.writeFileSync(path.join(distDir, "llms.txt"), llms);
+console.log("  wrote llms.txt");
 
 console.log(`\nPrerendered ${ok}/${routes.length} routes.`);

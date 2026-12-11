@@ -215,7 +215,7 @@ export default function ServicesPage() {
           {services.map((service) => (
             <div
               key={service.title}
-              className="group flex h-full flex-col rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/[0.04] backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
+              className="fx-card group flex h-full flex-col rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/[0.04] backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
             >
               <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-blue-400">
                 <service.icon size={24} />
@@ -272,7 +272,7 @@ export default function ServicesPage() {
             {process.map((step) => (
               <div
                 key={step.num}
-                className="group relative flex flex-col rounded-[2rem] border border-black/10 bg-white/70 p-7 shadow-lg shadow-black/[0.04] transition-all duration-500 hover:-translate-y-2 hover:shadow-xl"
+                className="fx-card group relative flex flex-col rounded-[2rem] border border-black/10 bg-white/70 p-7 shadow-lg shadow-black/[0.04] transition-all duration-500 hover:-translate-y-2 hover:shadow-xl"
               >
                 <span className="font-serif text-4xl italic leading-none text-black/20 transition-colors duration-300 group-hover:text-blue-500/40">
                   {step.num}
@@ -364,7 +364,7 @@ export default function ServicesPage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-[2rem] border border-black/10 bg-white/60 p-7 shadow-lg shadow-black/5"
+                  className="fx-card fx-lift rounded-[2rem] border border-black/10 bg-white/60 p-7 shadow-lg shadow-black/5"
                 >
                   <h3 className="text-xl font-semibold">{item.title}</h3>
                   <p className="mt-4 text-sm leading-7 text-black/60">
@@ -403,7 +403,7 @@ export default function ServicesPage() {
             {packages.map((item) => (
               <div
                 key={item.name}
-                className="rounded-[2rem] border border-black/10 bg-white/65 p-6 shadow-xl shadow-black/5 transition hover:-translate-y-1"
+                className="fx-card rounded-[2rem] border border-black/10 bg-white/65 p-6 shadow-xl shadow-black/5 transition hover:-translate-y-1"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>

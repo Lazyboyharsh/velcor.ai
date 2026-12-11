@@ -36,12 +36,15 @@ export default function Seo({
   jsonLd,
 }) {
   const url = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
-  const fullTitle = path === "/" ? title : `${title} | Velcor.ai`;
+  // Add the brand only when the result still fits in Google's ~60 characters.
+  const branded = `${title} | Velcor.ai`;
+  const fullTitle =
+    path === "/" || branded.length > 60 || title.includes("Velcor.ai") ? title : branded;
 
   // Build a WebPage node linked to the site-wide Organization + WebSite graph
   const graph = [
     {
-      "@type": type === "article" ? "Article" : "WebPage",
+      "@type": type === "article" ? "BlogPosting" : "WebPage",
       "@id": `${url}#webpage`,
       url,
       name: fullTitle,
@@ -60,6 +63,8 @@ export default function Seo({
               : { "@id": ORG_ID },
             publisher: { "@id": ORG_ID },
             image,
+            mainEntityOfPage: { "@id": `${url}#webpage` },
+            ...(article.wordCount ? { wordCount: article.wordCount } : {}),
             ...(article.section ? { articleSection: article.section } : {}),
           }
         : {}),

@@ -17,7 +17,7 @@ export default function TermsOfService() {
     <div className="min-h-screen bg-[#f6f1e8]">
       <Seo
         title="Terms of Service"
-        description="The terms governing use of the Velcor.ai website and services."
+        description="The terms and conditions that govern your use of the Velcor.ai website and our AI outbound, CRM automation and revenue infrastructure services."
         path="/terms-of-service"
         breadcrumbs={[{ name: "Terms of Service", path: "/terms-of-service" }]}
       />

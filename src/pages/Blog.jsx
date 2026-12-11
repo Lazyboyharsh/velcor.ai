@@ -1,29 +1,30 @@
+import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Seo from "../components/Seo";
 import Footer from "../sections/Footer";
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { blogPosts } from "../data/blogData";
+import { readTime } from "../utils/blog";
+import BlogCover from "../components/BlogCover";
 
-const FALLBACK_THUMBNAIL =
-  "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=75";
+const TOPICS = ["All", ...new Set(blogPosts.map((post) => post.category))];
 
 export default function Blog() {
-  const posts = blogPosts;
+  const [topic, setTopic] = useState("All");
 
-  const featured = posts.find((post) => post.featured);
-  const rest = posts.filter((post) => !post.featured);
-
-  const handleImageError = (event) => {
-    event.currentTarget.onerror = null;
-    event.currentTarget.src = FALLBACK_THUMBNAIL;
-  };
+  // The large featured card only shows when no topic filter is on.
+  const featured =
+    topic === "All" ? blogPosts.find((post) => post.featured) : undefined;
+  const rest = blogPosts.filter(
+    (post) => post !== featured && (topic === "All" || post.category === topic)
+  );
 
   return (
     <main className="min-h-screen bg-[#f6f1e8] text-black">
       <Seo
-        title="Blog"
-        description="Insights on AI revenue infrastructure, outbound, RevOps, deal flow and go-to-market strategy from the Velcor.ai team."
+        title="Blog: B2B Outbound, CRM & RevOps Guides"
+        description="Practical guides on B2B outbound, buying signals, CRM automation, RevOps and deal flow from the Velcor.ai team. Learn how to build predictable pipeline."
         path="/blog"
         breadcrumbs={[{ name: "Blog", path: "/blog" }]}
       />
@@ -72,7 +73,7 @@ export default function Blog() {
 
       {/* HERO */}
 
-      <section className="relative overflow-hidden px-5 pb-24 pt-44 text-center">
+      <section className="relative overflow-hidden px-5 pb-12 pt-44 text-center">
         <div className="absolute inset-0 opacity-[0.3] bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.12)_1px,transparent_0)] bg-[size:22px_22px]" />
 
         <div className="absolute left-1/2 top-32 h-[360px] w-[600px] -translate-x-1/2 rounded-full bg-blue-200/20 blur-[90px]" />
@@ -86,15 +87,40 @@ export default function Blog() {
             Revenue infrastructure
 
             <span className="block font-serif font-normal italic">
-              for operators, investors & acquirers
+              for modern B2B teams
             </span>
           </h1>
 
           <p className="fade-delay-2 mx-auto mt-7 max-w-3xl text-lg leading-8 text-black/60">
-            Insights on proprietary deal flow, acquisition infrastructure,
-            founder relationships, AI-powered sourcing, and lower
-            middle-market growth systems.
+            Practical guides on outbound, buying signals, CRM automation and
+            deal flow from the Velcor.ai team.
           </p>
+        </div>
+      </section>
+
+      {/* TOPIC FILTERS */}
+
+      <section className="px-5 pb-10">
+        <div
+          role="group"
+          aria-label="Filter articles by topic"
+          className="mx-auto flex max-w-7xl flex-wrap justify-center gap-2"
+        >
+          {TOPICS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={topic === name}
+              onClick={() => setTopic(name)}
+              className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
+                topic === name
+                  ? "border-black bg-black text-white"
+                  : "border-black/10 bg-white/60 text-black/60 hover:border-black/30 hover:text-black"
+              }`}
+            >
+              {name}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -105,25 +131,13 @@ export default function Blog() {
           <div className="mx-auto max-w-7xl">
             <Link
               to={`/blog/${featured.slug}`}
-              className="post-card group grid overflow-hidden rounded-[2rem] border border-black/10 bg-white/60 shadow-xl shadow-black/5 lg:grid-cols-2"
+              className="fx-card post-card group grid overflow-hidden rounded-[2rem] border border-black/10 bg-white/60 shadow-xl shadow-black/5 lg:grid-cols-2"
             >
-              <div className="relative min-h-[320px] overflow-hidden bg-black lg:min-h-[460px]">
-                <img
-                  src={featured.thumbnail || FALLBACK_THUMBNAIL}
-                  alt={`${featured.title} - Velcor.ai`}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  width="1200"
-                  height="800"
-                  onError={handleImageError}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              <div className="relative min-h-[320px] overflow-hidden bg-[#e6dfd2] lg:min-h-[460px]">
+                <BlogCover post={featured} size="lg" />
 
                 <div className="absolute bottom-6 left-6">
-                  <span className="inline-block rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                  <span className="inline-block rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
                     Featured
                   </span>
                 </div>
@@ -132,7 +146,7 @@ export default function Blog() {
               <div className="flex flex-col justify-center p-8 md:p-12">
                 <div className="flex items-center gap-4">
                   <span className="text-xs font-medium uppercase tracking-[0.12em] text-blue-500">
-                    {featured.tag}
+                    {featured.category}
                   </span>
 
                   <span className="text-xs text-black/40">
@@ -151,7 +165,7 @@ export default function Blog() {
                 <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-5">
                   <div className="flex items-center gap-2 text-xs text-black/45">
                     <Clock size={13} />
-                    {featured.readTime}
+                    {readTime(featured)}
                   </div>
 
                   <div className="flex items-center gap-2 text-sm font-semibold text-blue-600">
@@ -177,33 +191,16 @@ export default function Blog() {
             <Link
               to={`/blog/${post.slug}`}
               key={post.slug}
-              className="post-card group overflow-hidden rounded-[2rem] border border-black/10 bg-white/60 shadow-xl shadow-black/5"
+              className="fx-card post-card group overflow-hidden rounded-[2rem] border border-black/10 bg-white/60 shadow-xl shadow-black/5"
             >
-              <div className="relative h-52 overflow-hidden bg-black">
-                <img
-                  src={post.thumbnail || FALLBACK_THUMBNAIL}
-                  alt={`${post.title} - Velcor.ai`}
-                  loading="lazy"
-                  decoding="async"
-                  width="600"
-                  height="400"
-                  onError={handleImageError}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-                <div className="absolute bottom-5 left-5">
-                  <span className="inline-block rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
-                    {post.tag}
-                  </span>
-                </div>
+              <div className="relative h-52 overflow-hidden bg-[#e6dfd2]">
+                <BlogCover post={post} />
               </div>
 
               <div className="p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-xs font-medium uppercase tracking-[0.12em] text-blue-500">
-                    {post.tag}
+                    {post.category}
                   </span>
 
                   <span className="text-xs text-black/40">
@@ -222,7 +219,7 @@ export default function Blog() {
                 <div className="mt-6 flex items-center justify-between border-t border-black/10 pt-4">
                   <div className="flex items-center gap-2 text-xs text-black/45">
                     <Clock size={11} />
-                    {post.readTime}
+                    {readTime(post)}
                   </div>
 
                   <div className="flex items-center gap-2 text-sm font-semibold text-blue-600">
@@ -253,8 +250,8 @@ export default function Blog() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/65">
-            If proprietary deal flow is a strategic priority for your firm,
-            let's discuss the infrastructure required to support it.
+            Want a system like this working for your team? Book a call and
+            we&apos;ll map out what it would take.
           </p>
 
           <div className="mt-10">

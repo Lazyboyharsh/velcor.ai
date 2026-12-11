@@ -178,7 +178,7 @@ export default function About() {
             {values.map((value) => (
               <div
                 key={value.title}
-                className="card-hover flex items-start gap-4 rounded-[2rem] border border-black/10 bg-white/70 p-6 shadow-xl shadow-black/5 backdrop-blur"
+                className="fx-card card-hover flex items-start gap-4 rounded-[2rem] border border-black/10 bg-white/70 p-6 shadow-xl shadow-black/5 backdrop-blur"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black text-blue-400">
                   <value.icon size={20} />
@@ -283,7 +283,7 @@ export default function About() {
             {services.map((service) => (
               <div
                 key={service}
-                className="card-hover rounded-[2rem] border border-black/10 bg-white/70 p-6 shadow-xl shadow-black/5 backdrop-blur"
+                className="fx-card card-hover rounded-[2rem] border border-black/10 bg-white/70 p-6 shadow-xl shadow-black/5 backdrop-blur"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black text-blue-400">
                   <Check size={18} />
@@ -332,7 +332,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="card-hover rounded-[2.5rem] border border-black/10 bg-white/70 p-8 shadow-2xl shadow-black/5 backdrop-blur">
+            <div className="fx-card card-hover rounded-[2.5rem] border border-black/10 bg-white/70 p-8 shadow-2xl shadow-black/5 backdrop-blur">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-blue-400">
                 <Globe size={24} />
               </div>
@@ -348,7 +348,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="card-hover rounded-[2.5rem] border border-black/10 bg-white/70 p-8 shadow-2xl shadow-black/5 backdrop-blur">
+            <div className="fx-card card-hover rounded-[2.5rem] border border-black/10 bg-white/70 p-8 shadow-2xl shadow-black/5 backdrop-blur">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-blue-400">
                 <BarChart3 size={24} />
               </div>

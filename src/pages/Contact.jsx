@@ -147,7 +147,7 @@ export default function Contact() {
   return (
     <main className="min-h-screen bg-[#f6f1e8] text-black">
       <Seo
-        title="Contact"
+        title="Contact Velcor.ai"
         description="Talk to Velcor.ai about your pipeline, outbound and revenue infrastructure. Share your offer and ICP and we'll map a pilot system for your growth."
         path="/contact"
         breadcrumbs={[{ name: "Contact", path: "/contact" }]}
@@ -180,7 +180,7 @@ export default function Contact() {
             <div className="mt-10 space-y-5">
               <a
                 href="mailto:team@velcor.ai"
-                className="flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
+                className="fx-card flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-white">
                   <Mail size={18} />
@@ -199,7 +199,7 @@ export default function Contact() {
 
               <a
                 href="tel:+19296747572"
-                className="flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
+                className="fx-card flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-white">
                   <Phone size={18} />
@@ -218,7 +218,7 @@ export default function Contact() {
 
               <Link
                 to="/schedule-meeting"
-                className="flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
+                className="fx-card flex items-center gap-4 rounded-2xl border border-black/10 bg-white/60 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-white">
                   <CalendarDays size={18} />

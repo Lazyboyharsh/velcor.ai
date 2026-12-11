@@ -184,3 +184,174 @@ svg {
     clip-path: polygon(0 0, 92% 0, 100% 12%, 100% 100%, 30% 100%, 22% 88%, 0 88%);
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Interaction effects (see src/components/PointerEffects.jsx)
+   Uses the standalone `scale` / `translate` properties so it never
+   clashes with Tailwind or framer-motion transforms.
+   ------------------------------------------------------------------ */
+@property --fx-glow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Main buttons: press on click, light sweep on hover */
+:is(a, button).font-semibold:is(.bg-black, .bg-blue-500, .bg-blue-600) {
+  background-image: linear-gradient(
+    110deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 58%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+}
+
+:is(a, button).font-semibold:is(.bg-black, .bg-white, .bg-blue-500, .bg-blue-600),
+.pilot-pill {
+  transition:
+    color 0.3s,
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    opacity 0.3s,
+    transform 0.3s,
+    translate 0.25s ease-out,
+    scale 0.15s ease-out;
+}
+
+:is(a, button).font-semibold:is(.bg-black, .bg-white, .bg-blue-500, .bg-blue-600):active:not(:disabled),
+.pilot-pill:active {
+  scale: 0.97;
+}
+
+.fx-magnetic {
+  translate: var(--fx-mx, 0) var(--fx-my, 0);
+}
+
+/* Cards: soft blue glow under the cursor */
+.fx-card {
+  background-image: radial-gradient(
+    260px circle at var(--fx-x, 50%) var(--fx-y, 50%),
+    rgba(59, 130, 246, var(--fx-glow)),
+    transparent 70%
+  );
+  transition:
+    --fx-glow 0.35s,
+    transform 0.4s,
+    translate 0.4s,
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+/* Cards framer-motion already moves: don't transition their transform */
+.fx-card.fx-motion {
+  transition:
+    --fx-glow 0.35s,
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+/* Text links: underline slides in */
+.fx-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    color 0.2s,
+    background-size 0.3s ease-out;
+}
+
+.fx-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button).font-semibold:is(.bg-black, .bg-blue-500, .bg-blue-600):hover:not(:disabled) {
+    background-position: 0% 0;
+    transition:
+      color 0.3s,
+      background-color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s,
+      opacity 0.3s,
+      transform 0.3s,
+      translate 0.25s ease-out,
+      scale 0.15s ease-out,
+      background-position 0.8s ease-out;
+  }
+
+  .fx-card:hover {
+    --fx-glow: 0.13;
+    border-color: rgba(59, 130, 246, 0.28);
+  }
+
+  .fx-lift:hover {
+    translate: 0 -4px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+  }
+
+  .fx-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* FAQ answers open and close smoothly */
+.fx-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.25s ease,
+    visibility 0.35s;
+}
+
+.fx-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.fx-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Homepage sections fade up once (see src/hooks/useSectionReveal.js) */
+[data-reveal="wait"] {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+[data-reveal="in"] {
+  transition:
+    opacity 0.75s ease-out,
+    translate 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button).font-semibold:is(.bg-black, .bg-blue-500, .bg-blue-600) {
+    background-image: none;
+  }
+
+  :is(a, button).font-semibold:active,
+  .pilot-pill:active {
+    scale: none !important;
+  }
+
+  .fx-lift:hover {
+    translate: none;
+  }
+
+  .fx-collapse,
+  .fx-underline,
+  .fx-card {
+    transition: none;
+  }
+}

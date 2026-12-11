@@ -453,7 +453,7 @@ export default function Infrastructure() {
                   key={item.title}
                   initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }} viewport={{ once: true }} whileHover={{ y: -8 }}
-                  className="group relative flex min-h-[300px] flex-col rounded-[2rem] border border-black/10 bg-white/75 p-6 text-center shadow-xl shadow-black/5 backdrop-blur"
+                  className="fx-card fx-motion group relative flex min-h-[300px] flex-col rounded-[2rem] border border-black/10 bg-white/75 p-6 text-center shadow-xl shadow-black/5 backdrop-blur"
                 >
                   <div className="absolute inset-0 rounded-[2rem] bg-blue-400/0 blur-2xl transition duration-500 group-hover:bg-blue-400/10" />
                   <div className="relative z-10">
@@ -491,7 +491,7 @@ export default function Infrastructure() {
                 key={item.title}
                 initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }} viewport={{ once: true }} whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-[#f6f1e8] p-8 shadow-xl shadow-black/5 transition duration-500 hover:shadow-2xl"
+                className="fx-card fx-motion group relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-[#f6f1e8] p-8 shadow-xl shadow-black/5 transition duration-500 hover:shadow-2xl"
               >
                 <div className="absolute right-[-60px] top-[-60px] h-44 w-44 rounded-full blur-3xl transition duration-500 opacity-60"
                   style={{ backgroundColor: item.iconBg }} />

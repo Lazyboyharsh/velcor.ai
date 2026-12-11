@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/blog/ai-search-fund-sourcing", "destination": "/blog/ai-lower-middle-market-ma", "permanent": true },
+    { "source": "/blog/independent-sponsor-dealflow", "destination": "/blog/proprietary-deal-flow-vs-brokers", "permanent": true },
+    { "source": "/blog/compounding-acquisition-engine", "destination": "/blog/proprietary-deal-flow-vs-brokers", "permanent": true },
+    { "source": "/blog/founder-direct-acquisition", "destination": "/blog/relationship-capital", "permanent": true },
+    { "source": "/blog/future-of-revenue-infrastructure", "destination": "/blog", "permanent": true },
+    { "source": "/blog/pipeline-architecture-marketplaces", "destination": "/blog", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],

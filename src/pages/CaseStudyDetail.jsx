@@ -42,7 +42,7 @@ export default function CaseStudyDetail() {
     <main className="min-h-screen bg-[#f6f1e8] text-black">
       <Seo
         title={item.title}
-        description={item.desc}
+        description={`${item.desc} See how Velcor.ai built the system and what it changed.`}
         path={`/case-studies/${item.slug}`}
         breadcrumbs={[
           { name: "Case Studies", path: "/case-studies" },
@@ -140,7 +140,7 @@ export default function CaseStudyDetail() {
           ].map(([title, text, Icon]) => (
             <div
               key={title}
-              className="rounded-[2rem] border border-black/10 bg-white/65 p-7 shadow-xl shadow-black/5 transition hover:-translate-y-1 hover:shadow-2xl"
+              className="fx-card rounded-[2rem] border border-black/10 bg-white/65 p-7 shadow-xl shadow-black/5 transition hover:-translate-y-1 hover:shadow-2xl"
             >
               <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-blue-400">
                 <Icon size={19} />

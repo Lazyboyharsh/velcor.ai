@@ -70,7 +70,7 @@ export default function Process() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f1e8] text-black">
       <Seo
-        title="Our Process"
+        title="Our Process: How We Build Revenue Systems"
         description="How Velcor.ai designs, builds and scales AI revenue infrastructure: discovery, system design, deployment and continuous optimization."
         path="/process"
         breadcrumbs={[{ name: "Process", path: "/process" }]}
@@ -261,7 +261,7 @@ export default function Process() {
               transition={{ duration: 0.7 }}
               viewport={{ once: true }}
             >
-              <div className="group relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/5 backdrop-blur transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
+              <div className="fx-card group relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/5 backdrop-blur transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
                 <div className="absolute right-[-60px] top-[-60px] h-44 w-44 rounded-full bg-blue-400/10 blur-3xl transition duration-500 group-hover:bg-blue-400/20" />
 
                 <div className="relative z-10">
@@ -358,7 +358,7 @@ export default function Process() {
         <motion.div
           key={item.title}
           whileHover={{ y: -8 }}
-          className="relative flex min-h-[320px] flex-col rounded-[2rem] border border-black/10 bg-[#f6f1e8] p-8 shadow-lg shadow-black/5"
+          className="fx-card fx-motion relative flex min-h-[320px] flex-col rounded-[2rem] border border-black/10 bg-[#f6f1e8] p-8 shadow-lg shadow-black/5"
         >
           {/* Generic Number Badge */}
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-black text-lg font-semibold text-white">
@@ -416,7 +416,7 @@ export default function Process() {
             ].map(([value, text]) => (
               <motion.div
                 whileHover={{ y: -8 }} key={text}
-                className="rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/5"
+                className="fx-card fx-motion rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/5"
               >
                 <h3 className="text-5xl font-semibold tracking-tight">{value}</h3>
                 <p className="mt-4 text-base text-black/60">{text}</p>

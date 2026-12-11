@@ -55,7 +55,7 @@ export default function CaseStudiesPage() {
   return (
     <main className="min-h-screen bg-[#f6f1e8] text-black">
       <Seo
-        title="Case Studies"
+        title="B2B Revenue System Case Studies"
         description="Real revenue systems Velcor.ai has built: outbound campaigns, CRM automation and content engines that generated qualified pipeline for B2B clients."
         path="/case-studies"
         breadcrumbs={[{ name: "Case Studies", path: "/case-studies" }]}
@@ -86,7 +86,7 @@ export default function CaseStudiesPage() {
             <Link
               to={`/case-studies/${item.slug}`}
               key={item.title}
-              className="group overflow-hidden rounded-[2rem] border border-black/10 bg-white/60 shadow-xl shadow-black/5 backdrop-blur transition hover:-translate-y-2 hover:shadow-2xl"
+              className="fx-card group overflow-hidden rounded-[2rem] border border-black/10 bg-white/60 shadow-xl shadow-black/5 backdrop-blur transition hover:-translate-y-2 hover:shadow-2xl"
             >
               <div className="relative h-64 bg-black p-6 text-white">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.08)_1px,transparent_1px)] bg-[size:30px_30px] opacity-50" />

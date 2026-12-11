@@ -48,7 +48,7 @@ export default function CaseStudies() {
           {items.map((c) => (
             <div
               key={c.slug}
-              className="group overflow-hidden rounded-[2rem] border border-black/10 bg-white/70 shadow-xl shadow-black/5 backdrop-blur transition hover:-translate-y-2 hover:shadow-2xl"
+              className="fx-card group overflow-hidden rounded-[2rem] border border-black/10 bg-white/70 shadow-xl shadow-black/5 backdrop-blur transition hover:-translate-y-2 hover:shadow-2xl"
             >
               <div className="relative h-56 overflow-hidden">
                 <img

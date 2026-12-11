@@ -60,7 +60,7 @@ export default function PilotCTA() {
 
           <Link
             to="/apply-pilot"
-            className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-black px-6 text-sm font-semibold text-white transition hover:bg-blue-500"
+            className="fx-magnetic group mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-black px-6 text-sm font-semibold text-white transition hover:bg-blue-500"
           >
             Apply for the pilot
             <ArrowRight
@@ -89,7 +89,7 @@ export default function PilotCTA() {
           </h3>
 
           <p className="mt-5 max-w-md text-[15px] leading-7 text-white/65">
-            Pick a time that works for you. Calendly shows availability in your
+            Pick a time that works for you. The calendar shows availability in your
             local timezone, and we will map your ICP, outbound, and revenue
             infrastructure live on the call.
           </p>
@@ -107,7 +107,7 @@ export default function PilotCTA() {
 
           <Link
             to="/schedule-meeting"
-            className="group mt-8 inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-500 px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-400 sm:w-auto"
+            className="fx-magnetic group mt-8 inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-500 px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-400 sm:w-auto"
           >
             Schedule a meeting
             <ArrowRight

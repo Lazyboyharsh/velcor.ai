@@ -2,7 +2,7 @@ import { X, CalendarDays, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-const CALENDLY_URL = "https://calendly.com/velcor-ai-team/30min";
+import { bookingEmbedUrl } from "../config/booking";
 const BOOKING_AUTO_OPEN_MS = 30000; // homepage only, once per session
 
 export default function BookingPopup() {
@@ -57,14 +57,7 @@ export default function BookingPopup() {
     return null;
   }
 
-  const calendlyUrl =
-    CALENDLY_URL +
-    "?hide_gdpr_banner=1" +
-    "&background_color=ffffff" +
-    "&text_color=111111" +
-    "&primary_color=2563eb";
-
-  /* Calendly view */
+  /* Calendar view */
   if (calendarOpen) {
     return (
       <div
@@ -125,7 +118,7 @@ export default function BookingPopup() {
 
         <iframe
           title="Book a Velcor.ai strategy call"
-          src={calendlyUrl}
+          src={bookingEmbedUrl()}
           className="h-[420px] w-full border-0"
           loading="eager"
         />

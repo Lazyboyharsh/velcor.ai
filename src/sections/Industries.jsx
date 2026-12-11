@@ -64,7 +64,7 @@ export default function Industries() {
           {INDUSTRIES.map((item) => (
             <div
               key={item.title}
-              className="group flex h-full flex-col rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/[0.04] backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
+              className="fx-card group flex h-full flex-col rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-xl shadow-black/[0.04] backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl"
             >
               <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-blue-400">
                 <item.icon size={24} />

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
+import PointerEffects from "./components/PointerEffects";
 import ScrollToTop from "./components/ScrollToTop";
 import BookingPopup from "./components/BookingPopup";
 import LeadPopup from "./components/Leadpopup";
@@ -24,6 +25,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <PointerEffects />
       <Suspense fallback={<div className="min-h-screen bg-[#f6f1e8]" />}>
         <Routes>
           <Route path="/" element={<Home />} />

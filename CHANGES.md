@@ -70,7 +70,7 @@ Design, layout, colours and copy are unchanged. Everything below is speed, SEO, 
 ## New: Apply for a Pilot page (`/apply-pilot`)
 - Multi-step application modelled on c17.ai's "Apply for Free Pilot" flow, styled like the rest of the site.
   1. Your business (B2B? revenue, customer value) → 2. Your goals (focus, budget, timeline) → eligibility check
-  → 3. About you → 4. Your company & ICP → email + "pre-approved" screen with Calendly (name/email prefilled).
+  → 3. About you → 4. Your company & ICP → email + "pre-approved" screen with the booking calendar (name/email prefilled).
 - Only qualified applications are emailed, via the same Web3Forms key as the other forms (same Gmail inbox).
   Subject: "New Pilot Application (Qualified) - <Company> - Velcor.ai".
 - Who qualifies is set in `QUALIFICATION_RULES` at the top of `src/pages/ApplyPilot.jsx`
@@ -80,3 +80,25 @@ Design, layout, colours and copy are unchanged. Everything below is speed, SEO, 
   Lead popup does not open on this page. Prerendered and in the sitemap.
 - Homepage hero: small "Now accepting pilot applications · Apply" pill above the headline (links to /apply-pilot).
   Hero top padding was reduced by the pill height, so the headline and everything below stay in the same place.
+
+## Booking calendar and interaction effects (Dec 2026)
+- Calendly replaced by TidyCal. The link lives in one place: `src/config/booking.js`.
+- Light hover, cursor and click effects: CSS at the end of `src/index.css`, cursor tracking in `src/components/PointerEffects.jsx`,
+  homepage scroll fade in `src/hooks/useSectionReveal.js`. No new packages. Cursor effects are off on touch screens; motion respects reduced-motion.
+
+## Blog redesign fixes (Dec 2026)
+- Article text is parsed in `src/utils/blog.js`; reading time is now calculated, so `blogData.js` has no `readTime` field.
+- Every post in `blogData.js` needs a `category` (used for the topic filters) and a `takeaways` list.
+- New articles (Dec 2026): 30-day outbound pilot, AI outbound vs hiring an SDR, B2B buying signals, CRM cleanup before automation.
+  Kept 3 M&A articles. The 6 removed posts 301-redirect to the closest article (or /blog) via `redirects` in `vercel.json`.
+- Blog design (Dec 2026): branded covers drawn in code (`src/components/BlogCover.jsx`, icon per article, colours per topic),
+  callout boxes ("> Tip:", "> Formula:", "> Key point:" in article text), contents highlight while scrolling,
+  a topic-matched call to action halfway through each article, narrower reading column, and LinkedIn / X / copy-link share buttons.
+  Social previews still use each post's `thumbnail` photo.
+
+## SEO (Dec 2026)
+- Titles: " | Velcor.ai" is only added when the title stays within ~60 characters and doesn't already name the brand. Clearer titles for Blog, Contact, Case Studies, Reviews, Process.
+- Descriptions: homepage shortened to ~160 characters; short ones (privacy, terms, case studies, two articles) lengthened.
+- Structured data: FAQPage on the homepage (questions live in `src/data/faqs.js`), BlogPosting with word count for articles.
+- Branded share images for each article in `public/blog/og/` (run `scripts/blog-og-images.mjs` after adding a post).
+- Sitemap has lastmod dates for articles; the build also writes `llms.txt` for AI assistants and AI search.
