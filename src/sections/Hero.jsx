@@ -490,7 +490,7 @@ export default function Hero() {
         >
           <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-800 opacity-70 motion-reduce:hidden" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-900 ring-2 ring-blue-900/15" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-900 ring-2 ring-blue-900/15" />
           </span>
           <span className="tracking-[-0.01em]">
             <span className="hidden sm:inline">Now accepting </span>
