@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Loader2 } from "lucide-react";
+import HeroDotField from "../components/HeroDotField";
 
 // Prefer an env variable; the fallback keeps the current behaviour.
 const WEB3FORMS_ACCESS_KEY =
@@ -83,11 +84,6 @@ export default function Hero() {
 
   const [wordIndex, setWordIndex] = useState(0);
 
-  const [mousePos, setMousePos] = useState({
-    x: 50,
-    y: 50,
-  });
-
   const sectionRef = useRef(null);
   const mountTime = useRef(0);
   useEffect(() => {
@@ -114,25 +110,6 @@ export default function Hero() {
 
     return () => clearInterval(interval);
   }, [words.length]);
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      if (!sectionRef.current) return;
-
-      const rect = sectionRef.current.getBoundingClientRect();
-
-      setMousePos({
-        x: ((e.clientX - rect.left) / rect.width) * 100,
-        y: ((e.clientY - rect.top) / rect.height) * 100,
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
 
   const longestWord = words.reduce((a, b) =>
     a.length >= b.length ? a : b
@@ -459,18 +436,6 @@ export default function Hero() {
         <div className="glow-orb absolute -right-20 bottom-10 h-[450px] w-[450px] rounded-full bg-gradient-to-tl from-blue-100/15 to-indigo-100/15 blur-3xl" />
       </div>
 
-      <div
-        className="pointer-events-none absolute inset-0 transition-all duration-700"
-        style={{
-          background:
-            "radial-gradient(640px circle at " +
-            mousePos.x +
-            "% " +
-            mousePos.y +
-            "%, rgba(59,130,246,0.06), transparent 65%)",
-        }}
-      />
-
       <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.08)_1px,transparent_0)] bg-[size:24px_24px]" />
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -478,6 +443,9 @@ export default function Hero() {
 
         <div className="orb-b absolute -right-40 top-28 h-[660px] w-[660px] rounded-full bg-white/35 blur-3xl" />
       </div>
+
+      {/* Halftone dots around the cursor + drifting dust */}
+      <HeroDotField />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
         {/* Pilot announcement. The section's top padding was reduced by this

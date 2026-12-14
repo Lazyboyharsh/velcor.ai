@@ -1,5 +1,5 @@
 // The one place to change the booking calendar link.
-export const BOOKING_URL = "https://tidycal.com/1we0vqj/30-minute-meeting";
+export const BOOKING_URL = "https://tidycal.com/velcor/30-minute-meeting";
 
 // Link for showing the calendar inside a page. `embed=1` is TidyCal's own
 // embed mode; `name` and `email` pre-fill the visitor's details.

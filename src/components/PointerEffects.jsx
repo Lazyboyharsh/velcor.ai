@@ -5,7 +5,7 @@ const MAGNET_MAX_PX = 8;
 
 const clamp = (n) => Math.max(-MAGNET_MAX_PX, Math.min(MAGNET_MAX_PX, n));
 
-/* Cursor effects for `.fx-card` (soft glow) and `.fx-magnetic` (slight pull).
+/* Cursor effect for `.fx-magnetic` buttons (slight pull toward the cursor).
    One shared listener writing CSS variables, so React never re-renders.
    Off on touch devices and when the visitor prefers reduced motion. */
 export default function PointerEffects() {
@@ -28,13 +28,6 @@ export default function PointerEffects() {
     const apply = () => {
       frame = 0;
       const { target, clientX, clientY } = last;
-
-      const card = target.closest(".fx-card");
-      if (card) {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--fx-x", `${clientX - r.left}px`);
-        card.style.setProperty("--fx-y", `${clientY - r.top}px`);
-      }
 
       const next = target.closest(".fx-magnetic");
       if (next !== magnet) releaseMagnet();
