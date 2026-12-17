@@ -226,7 +226,7 @@ svg {
   translate: var(--fx-mx, 0) var(--fx-my, 0);
 }
 
-/* Cards: border turns light blue on hover (particles: CursorParticles.jsx) */
+/* Cards: border turns light blue on hover (cursor glow: CursorGlow.jsx) */
 .fx-card {
   transition:
     transform 0.4s,

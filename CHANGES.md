@@ -108,7 +108,6 @@ Design, layout, colours and copy are unchanged. Everything below is speed, SEO, 
 - The build writes `dist/404.html`, so unknown addresses show the branded "page not found" page (still a real 404, marked noindex).
 - Footer now links to Case Studies, so Google can reach the case study pages from every page.
 
-## Hero dot field (Dec 2026)
-- New `src/components/HeroDotField.jsx` (workflows.io style): light-blue halftone dots appear around the cursor in the homepage hero and are gently pushed away; soft blue dust drifts upward. Replaces the hero's blue cursor glow (which also re-rendered the hero on every mouse move) and the earlier cursor particle trail.
-- Spotlight is desktop-only; dust also shows on phones; nothing moves with reduced motion; animation pauses when the hero is off screen.
-- Removed the blue glow that followed the cursor inside cards; cards keep the light-blue border on hover.
+## Cursor glow (Dec 2026)
+- New `src/components/CursorGlow.jsx`: a soft blue glow follows the mouse on every page: a close core plus a wide halo that trails and stretches with speed; the core grows over links and buttons. Replaces the separate hero and card glows (the hero one re-rendered the hero on every mouse move). Cards keep the light-blue border on hover.
+- Desktop mouse only; off with reduced motion. Strength: the alpha values passed to `glow()`.

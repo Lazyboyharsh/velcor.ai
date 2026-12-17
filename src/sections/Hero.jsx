@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Loader2 } from "lucide-react";
-import HeroDotField from "../components/HeroDotField";
 
 // Prefer an env variable; the fallback keeps the current behaviour.
 const WEB3FORMS_ACCESS_KEY =
@@ -443,9 +442,6 @@ export default function Hero() {
 
         <div className="orb-b absolute -right-40 top-28 h-[660px] w-[660px] rounded-full bg-white/35 blur-3xl" />
       </div>
-
-      {/* Halftone dots around the cursor + drifting dust */}
-      <HeroDotField />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
         {/* Pilot announcement. The section's top padding was reduced by this
