@@ -111,3 +111,8 @@ Design, layout, colours and copy are unchanged. Everything below is speed, SEO, 
 ## Cursor glow (Dec 2026)
 - New `src/components/CursorGlow.jsx`: a soft blue glow follows the mouse on every page: a close core plus a wide halo that trails and stretches with speed; the core grows over links and buttons. Replaces the separate hero and card glows (the hero one re-rendered the hero on every mouse move). Cards keep the light-blue border on hover.
 - Desktop mouse only; off with reduced motion. Strength: the alpha values passed to `glow()`.
+
+## Unindexed article (28 Dec 2026)
+- Rewrote "Why Proprietary Deal Flow Beats Broker-Led Sourcing" (Google crawled it but chose not to index it): direct comparison, worked example, 90-day plan. Same URL and title.
+- Posts can have an `updated: "YYYY-MM-DD"` field, used for the visible date, structured data and sitemap lastmod.
+- Three service cards link to their matching guides; the AI in M&A article links to the deal flow one.

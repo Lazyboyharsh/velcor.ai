@@ -19,6 +19,7 @@ export default function ServicesPage() {
     {
       icon: SearchCheck,
       title: "Proprietary Deal Flow Systems",
+      guide: "/blog/proprietary-deal-flow-vs-brokers",
       desc: "Founder-direct sourcing infrastructure designed for lower middle-market PE firms, independent sponsors, search funds, and acquisition operators seeking opportunities before competitive processes emerge.",
       points: [
         "Acquisition thesis mapping",
@@ -41,6 +42,7 @@ export default function ServicesPage() {
     {
       icon: Mail,
       title: "Founder Relationship Infrastructure",
+      guide: "/blog/relationship-capital",
       desc: "Long-cycle founder relationship systems designed to cultivate trust and engagement years before transaction intent becomes visible.",
       points: [
         "Relationship-led outreach",
@@ -74,6 +76,7 @@ export default function ServicesPage() {
     {
       icon: BarChart3,
       title: "Signal-Based Market Intelligence",
+      guide: "/blog/b2b-buying-signals",
       desc: "Continuous monitoring of ownership, hiring, expansion, and operational signals that identify opportunities before competitors.",
       points: [
         "Ownership signals",
@@ -242,6 +245,16 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+
+              {service.guide && (
+                <Link
+                  to={service.guide}
+                  aria-label={`Read the guide: ${service.title}`}
+                  className="fx-underline mt-6 w-fit text-sm font-semibold text-blue-600"
+                >
+                  Read the guide
+                </Link>
+              )}
             </div>
           ))}
         </div>

@@ -92,7 +92,7 @@ const isoMonth = (date = "") => {
 };
 const lastmodFor = (r) => {
   const post = blogPosts.find((p) => r === `/blog/${p.slug}`);
-  const iso = post && isoMonth(post.date);
+  const iso = post && (post.updated || isoMonth(post.date));
   return iso ? `<lastmod>${iso}</lastmod>` : "";
 };
 const priorityFor = (r) => (r === "/" ? "1.0" : r === "/schedule-meeting" || r === "/apply-pilot" ? "0.9" : "0.7");

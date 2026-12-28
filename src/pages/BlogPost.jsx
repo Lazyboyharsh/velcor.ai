@@ -40,6 +40,13 @@ function toIsoDate(dateStr) {
   return undefined;
 }
 
+// "2026-12-28" -> "December 2026"
+function monthYear(iso) {
+  const [year, month] = iso.split("-");
+  const name = Object.keys(MONTHS).find((m) => MONTHS[m] === month);
+  return `${name[0].toUpperCase()}${name.slice(1)} ${year}`;
+}
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -218,6 +225,7 @@ export default function BlogPost() {
         type="article"
         article={{
           publishedTime: toIsoDate(post.date),
+          modifiedTime: post.updated,
           section: post.category,
           wordCount: post.content.split(/\s+/).filter(Boolean).length,
         }}
@@ -274,7 +282,7 @@ export default function BlogPost() {
 
               <span className="flex items-center gap-2">
                 <Calendar size={14} />
-                {post.date}
+                {post.updated ? `Updated ${monthYear(post.updated)}` : post.date}
               </span>
             </div>
 

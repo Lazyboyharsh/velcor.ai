@@ -1,5 +1,5 @@
 // Blog articles. Each needs a category (used for the topic filters) and
-// takeaways, and an ogImage (made by scripts/blog-og-images.mjs). Reading time is worked out from the text. Inside content,
+// takeaways, an optional `updated` ("YYYY-MM-DD", set only after a real rewrite) and an ogImage (made by scripts/blog-og-images.mjs). Reading time is worked out from the text. Inside content,
 // "## " and "### " are headings, "- " is a bullet, [text](/path) is a link,
 // and "> Tip: ..." (or Formula / Key point / Note) is a highlighted callout box.
 export const blogPosts = [
@@ -503,103 +503,114 @@ If you'd like help, [CRM and RevOps automation](/services) is one of the core sy
     category: "M&A & Deal Flow",
     title: "Why Proprietary Deal Flow Beats Broker-Led Sourcing in 2026",
     excerpt:
-      "The firms winning acquisitions today aren't buying better businesses. They're accessing them earlier through proprietary infrastructure.",
+      "Proprietary deal flow means reaching owners before a company goes to market. See how it compares with brokers, and a 90-day plan to build your own.",
     date: "May 2026",
+    updated: "2026-12-28",
     takeaways: [
-      "Brokered deals reach many buyers at once, so you end up competing on price.",
-      "Going direct to founders builds trust months or years before an exit.",
-      "A strong sourcing system covers thesis, market map, signals, relationships and pipeline.",
+      "Brokers bring sellers who are ready now. Direct sourcing reaches owners earlier, with less competition.",
+      "Work backwards from one deal to check your thesis covers enough companies.",
+      "In the first 90 days, aim for a mapped market and real owner conversations, not a closed deal.",
     ],
 
     content: `
 # Why Proprietary Deal Flow Beats Broker-Led Sourcing in 2026
 
-For decades, lower middle-market acquisitions have depended heavily on brokers, intermediaries and investment banking networks. These channels still play an important role, but the competition around brokered deals has changed a great deal.
+Proprietary deal flow means finding and approaching business owners yourself, before their company is formally for sale. Broker-led sourcing means waiting for an intermediary to bring a company to market, then competing for it with other buyers.
 
-More capital is now chasing a limited number of good businesses. Independent sponsors, search funds, family offices, private equity firms and strategic acquirers are often competing for the same companies. The result is predictable: higher valuations, more competitive auctions, tighter timelines and less room to stand out.
+Most lower middle-market buyers need both. But if brokers are your only source, someone else decides what you see, when you see it and how many rivals see it too. This guide compares the two approaches, shows where each one wins, and sets out a 90-day plan for building your own sourcing system.
 
-The buyers winning in this environment are not always those with the biggest funds or teams. Increasingly, they are the firms that build their own proprietary deal flow.
+## Broker-Led and Proprietary Sourcing Compared
 
-## The Problem With Brokered Deals
+- Timing: brokered deals start when the owner is ready to sell. Proprietary sourcing starts months or years earlier.
+- Competition: a brokered deal goes to many buyers at once. A direct conversation may involve only you.
+- Information: a broker gives every buyer the same package. A relationship shows you how the owner thinks and what they care about.
+- Effort: brokered deals arrive ready to review. Proprietary deals need research, outreach and patience.
+- Certainty: a brokered seller has usually decided to sell. An owner you approach directly may never sell.
 
-Broker-led sourcing creates visibility, but visibility brings competition. When a broker takes a business to market, many potential buyers see the same opportunity at the same time. Everyone works from similar information, to a similar timeline, and the main way to compete is on price or terms.
+That last point matters. Proprietary sourcing is slower, and many good conversations will not become deals.
 
-That process is designed to get the best outcome for the seller, which is exactly what a broker is paid to do. For buyers, it means less time to build a relationship with the owner, less room to shape the deal, and a higher chance of overpaying to win.
+## When a Broker Is the Better Route
 
-> Key point: None of this makes brokered deals bad. It means that relying on them alone leaves your pipeline in someone else's hands.
+Brokers and investment banks earn their place. Lean on them when:
 
-## What Proprietary Deal Flow Means
+- You need to complete an acquisition within a few months
+- You are new to an industry and still learning what a good company looks like
+- You want sellers who have already organized their financials and agreed to a process
 
-Proprietary deal flow refers to acquisition opportunities you find and develop yourself, outside of formal sale processes. Instead of waiting for a company to come to market, you identify promising businesses and start talking to their owners directly.
+> Key point: Brokered deals are not bad deals. The risk is depending on them alone, because your pipeline is then in someone else's hands.
 
-The key difference is timing. You build relationships months or even years before a sale is on the table. When the owner starts thinking about succession, growth capital or an exit, you are already a familiar name rather than one bidder among many.
+## A Worked Example: How Big Does Your Market Need to Be?
 
-That early relationship can mean less competition, better information about the business and a deal structure that works for both sides.
+Before investing in direct sourcing, check that your thesis covers enough companies. Work backwards from one acquisition, using your own estimates.
 
-## Activity Versus Infrastructure
+> Formula: Owners to contact = deals wanted ÷ (reply rate × serious conversation rate × close rate)
 
-A common mistake is treating deal sourcing as a set of activities: sending emails, attending conferences, asking for introductions and running occasional outreach campaigns. These can all produce results, but they tend to start from scratch each time and fade as soon as people get busy with live deals.
+Suppose you assume that 10% of owners reply, 20% of those replies become serious conversations, and 5% of those conversations end in a deal. One acquisition would then need 1 ÷ (0.10 × 0.20 × 0.05), or 1,000 owners.
 
-Infrastructure works differently. A well-designed sourcing system keeps running in the background. It identifies target companies, keeps founder and ownership data up to date, watches for signals that suggest change, routes opportunities into your CRM, and keeps a full history of every conversation.
+These percentages are made up to show the math, not benchmarks. The lesson is in the shape of the result. If your thesis only matches 150 companies, volume will not save you. You will need warmer introductions, deeper research on each owner, or a wider thesis.
 
-The result is a pipeline that becomes more valuable over time instead of restarting every quarter.
+## The Five Parts of a Sourcing System
 
-## Why 2026 Is Different
+### 1. A Thesis You Can Filter By
 
-AI has changed the economics of sourcing. Work that once needed a team of analysts, such as building market maps, researching companies and tracking changes, can now be largely automated.
+"Good service businesses" is not a thesis. "Commercial HVAC companies in Texas and Oklahoma with 20 to 100 employees, still run by their founder" is, because every part of it can be checked against data.
 
-Modern sourcing systems can:
+### 2. A Market Map
 
-- Search large company databases against your exact criteria
-- Keep ownership and founder information current
-- Detect hiring patterns, expansion and leadership changes
-- Spot technology adoption and other operational changes
-- Flag companies that match your thesis as new information appears
+List every company that fits, not just the ones you already know. For each one, record the owner, the year founded, the approximate size, the location and the best way to make contact. Mark what you have confirmed and what you are guessing.
 
-This lets small acquisition teams cover a market as thoroughly as much larger firms could a few years ago.
+### 3. Signals
 
-## Building a Proprietary Sourcing Engine
+Signals tell you who to contact first. For founder-led companies, useful ones include:
 
-Strong sourcing systems usually have five parts.
+- A first general manager, president or CFO being hired
+- A founder who has run the business for 20 years or more
+- A competitor nearby being acquired
+- A new location, or an existing one closing
 
-### 1. A Clear Acquisition Thesis
+None of these means a company is for sale. They are reasons to start a conversation now.
 
-Everything starts with clarity. Define the industries you focus on, the revenue and profit range you want, preferred geographies, ownership characteristics and signs of a healthy business. Without a clear thesis, sourcing quickly turns into noise.
+### 4. Outreach That Doesn't Sound Like a Pitch
 
-### 2. Market Mapping
+Owners get plenty of "we have a buyer for your business" letters. A better first message shows you know the industry, says honestly who you are, and asks for a conversation, not a sale.
 
-Next, build a complete picture of your target market: every company that fits, who owns it, and how to reach them. Enrich the data so you know the basics about each business before the first conversation. The goal is to know your market better than anyone else looking at it.
+For example: "We invest in commercial HVAC companies in Texas and plan to hold them for the long term. I noticed you recently opened a second location in Waco. I'd like to hear how you're finding the market there, whether or not you ever consider a partner."
 
-### 3. Signal Detection
+Our article on [relationship capital](/blog/relationship-capital) covers what to do after that first reply.
 
-Signals give you timing. Leadership hires, geographic expansion, new investments and changes in ownership structure can all suggest that a founder's plans are shifting. These often appear long before any formal sale process begins.
+### 5. A CRM With a Next Step for Every Owner
 
-### 4. Relationship Development
+"Call me in two years" is a good answer, but only if someone calls in two years. Every owner needs a next step, a date and a named person responsible. If your records aren't reliable yet, start with our [CRM cleanup checklist](/blog/fix-crm-before-automation).
 
-The goal of early outreach is not an immediate deal. It is trust. Owners respond to curiosity, genuine understanding of their industry and a long-term outlook. They rarely respond well to an acquisition pitch from a stranger. Our article on [relationship capital](/blog/relationship-capital) covers this in more depth.
+## A 90-Day Plan to Get Started
 
-### 5. Pipeline Management
+- Days 1 to 15: write the thesis as filters, then test it on 20 companies you know. Adjust it until it picks the right ones.
+- Days 16 to 40: build the market map and confirm who owns each company.
+- Days 41 to 60: choose your signals, rank the list, and write separate messages for your top groups.
+- Days 61 to 90: contact owners in small batches, reply personally, and log every conversation.
 
-Without discipline, relationships fade. A well-run CRM keeps follow-ups consistent, preserves the history of every conversation and gives the whole team visibility, so relationships survive even when people change roles.
+By day 90, you probably won't have a deal. You should have a mapped market, a first group of owners who know your name, and evidence of which messages work.
 
-## How to Measure Success
+## Where AI Helps, and Where It Doesn't
 
-Proprietary sourcing takes longer to pay off than buying from brokers, so measure progress along the way, not just closed deals. Useful measures include:
+AI is useful for the repetitive work: searching company data, filling in missing details, watching for signals and drafting first versions of messages. That lets a small team cover far more companies than it could by hand. We explain this in [how AI is reshaping lower middle-market M&A](/blog/ai-lower-middle-market-ma).
 
-- How much of your target market you have mapped
-- How many owners you are in active conversation with
-- How many of those relationships are deepening over time
-- How many opportunities came to you before a formal process started
+It doesn't replace judgment. A person should check ownership data before outreach, approve what gets sent, and lead every conversation with an owner.
 
-## The Long-Term Advantage
+## What to Measure Each Month
 
-The biggest benefit of proprietary deal flow is not volume. It is position. Every conversation creates future options, every relationship adds to your understanding of the market, and every interaction widens your network. Over time, the system itself becomes a competitive advantage that is hard for others to copy.
+Closed deals take too long to guide weekly decisions. Track these instead:
+
+- Share of your target market mapped, with the owner confirmed
+- Owners contacted, and how many replied
+- Active owner conversations with a next step booked
+- Opportunities you saw before a formal sale process began
 
 ## Conclusion
 
-The future of acquisition sourcing belongs to firms that treat deal flow as infrastructure rather than activity. Brokered opportunities will remain valuable, but depending on them alone creates risk.
+Keep your broker relationships, and build your own pipeline alongside them. Start with a thesis narrow enough to filter by, a market you have fully mapped, and a next step for every owner you speak to.
 
-Firms that invest in their own sourcing systems today are building advantages that compound for years. In 2026 and beyond, the winners will not simply be the firms with the most capital. They will be the firms with the best systems.
+If you'd like help building it, see how we approach [proprietary deal flow systems](/services).
 `,
   },
 
@@ -731,7 +742,7 @@ Because this work took so much effort, teams could only cover part of their targ
 
 Finding acquisition targets has traditionally been labor-intensive. AI makes discovery faster and wider by analyzing company databases, hiring trends, technology use, geographic expansion and other business indicators against your criteria.
 
-Instead of working from a static list, teams can maintain a live map of their market. New companies that fit the thesis appear as soon as the data supports it, and businesses that no longer fit drop away. This helps uncover opportunities that would otherwise stay invisible, particularly smaller companies with little public profile.
+Instead of working from a static list, teams can maintain a live map of their market, which is the foundation of [proprietary deal flow](/blog/proprietary-deal-flow-vs-brokers). New companies that fit the thesis appear as soon as the data supports it, and businesses that no longer fit drop away. This helps uncover opportunities that would otherwise stay invisible, particularly smaller companies with little public profile.
 
 ## Richer, More Accurate Data
 
