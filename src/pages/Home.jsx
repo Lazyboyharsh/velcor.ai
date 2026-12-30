@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Seo, { SITE_URL } from "../components/Seo";
 import Hero from "../sections/Hero";
 import TrustedBy from "../sections/TrustedBy";
+import IntroVideo from "../sections/IntroVideo";
 import Services from "../sections/Services";
 import Industries from "../sections/Industries";
 import WorkflowSystem from "../sections/WorkflowSystem";
@@ -74,6 +75,7 @@ export default function Home() {
       />
       <Navbar />
       <Hero />
+      <IntroVideo />
       <TrustedBy />
       <Services />  
       <Industries />
